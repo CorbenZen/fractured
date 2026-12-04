@@ -1,0 +1,146 @@
+{
+  "title": "Fractured",
+  "language": [
+    "en"
+  ],
+  "hook": "Broken world tests dual soul",
+  "game_overview": "Two souls. One blade. A fractured world.\nUnleash the fury of Rage, embrace the quiet strength of Sorrow, and discover the power of Harmony. Mast The Architect.",
+  "artstyle": "3d-cartoon",
+  "genre": "rpg",
+  "winning_condition": "Complete the six-chapter Story Campaign (from Lantern Crossing to Convergence and the playable Warden Haven epilogue), finish a replayable regional Expedition, or defeat The Shattered Seraph in Titan Raid across Normal, Hard, or Nightmare difficulty.",
+  "losing_condition": "Kael's health reaches zero during combat.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape",
+    "portrait"
+  ],
+  "input_methods": [
+    "touch",
+    "mouse",
+    "keyboard"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": false,
+  "mobile_playable": true,
+  "content_descriptors": [
+    "violence"
+  ],
+  "controls": [
+    {
+      "input": "W / A / S / D or Arrow Keys / Touch: Left-thumb floating stick (analog)",
+      "action": "Move Kael freely across The Silent District and Warden Headquarters."
+    },
+    {
+      "input": "Mouse Aim + Left-Click / Right-Click (Shift) / Touch: Right-thumb ATK",
+      "action": "Execute 3-hit Echo Katana combos (Crimson Wrath / Silent Mercy) or unlocked weapon combos and Heavy Weapon / Execution Mark skills."
+    },
+    {
+      "input": "Space / C / Q / E / R / T / F / Touch: Right-thumb Soul & Skill buttons",
+      "action": "Trigger Bloodrush or Silent Step (Space), Jump (C), Emotional Resonance Switch (Q), Rupture or Sanctuary (E), Frenzy or Lament (R), Convergence (T), and Interact (F)."
+    },
+    {
+      "input": "Escape",
+      "action": "Pause gameplay and open the Game Menu, Quality presets, and Audio settings."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Touch Controls Plan",
+      "content": "Left thumb controls a floating analog stick rendered as an HTML DOM sibling overlay outside the Canvas for omnidirectional 3D movement. Right thumb uses one Attack hold/tap button with automatic targeting assistance plus compact momentary taps for Personality Switch and Special/Ultimate/Equilibrium/Rescue actions, while desktop keyboard and mouse controls remain active every frame.",
+      "summary": "Left-thumb analog floating stick with compact right-thumb attack, switch, and ability taps."
+    },
+    {
+      "title": "Design Pillars",
+      "content": "Central philosophical theme: 'When the world gives you every reason to become cruel, can you still choose to be kind?' Rage embodies courage, boundaries, loyalty, and protective ferocity; Sorrow embodies solemn compassion, gratitude, prayerful resolve, and humility; Convergence unites both ('I am not one half of a broken soul. I am whole.'). Features Kael's centralized Project Soulvoice dialogue registry across Main Menu showcase rotations, combat counters/low-HP/protection/victory cues, peaceful exploration observations, contextual ally conversations, and an illustrated Gratitude Journal.",
+      "summary": "Courage and kindness united across Rage, Sorrow, Convergence, Project Soulvoice dialogue, Small Kindnesses, and an illustrated Gratitude Journal."
+    },
+    {
+      "title": "Core Loop",
+      "content": "Streamlined around three primary experiences—Story (all 6 playable chapters with side-habitat ambient roaming wildlife that never blocks objectives), Expedition (enhanced ExpeditionDirector managing 5 region-specific habitats across all 5 regions with 16–18 initial creatures, packs of 3–5 every 4–7s, 10–12 nearby active budget, 24–28 regional cap, 16–18 hunt encounters scaled by difficulty & progression while consistent across graphics settings, occasional Elite pack leaders & Rare appearances, simultaneous-attacker fairness gating, 7-state habitat AI, encounter-ID owned Anomaly/Guardian objectives, and Expedition Blessings), and Titan Raid (3-phase Shattered Seraph)—with Warden Haven kept separate as Kael's creature-free home village.",
+      "summary": "Three primary modes with lively 16–18 initial / 24–28 regional cap ExpeditionDirector, 3–5 creature packs, fairness attack gating, and non-blocking ambient Story wildlife."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "Features Fractured Reality (Wrath Realm reveals Rage-destructible seals & unstable crystals; Memory Realm reveals a spectral canal bridge, Memory Shrine, festival memories & enemy weak points; Convergence harmonizes both), Emotional Counter switching ([Q] during enemy windup interrupts & staggers), timed Soul Echo apparitions, 4 craftable weapons, 7 Memory Fragments, and 6 monster-dropped Echo Imprints (including Seraph Imprint).",
+      "summary": "Fractured Reality dual realms, Emotional Counters, Soul Echo apparitions, 4 weapons, and 6 Echo Imprints."
+    },
+    {
+      "title": "Signature Personality Transition",
+      "content": "Project Persona: Dual Identity permanently separates Rage, Sorrow, and Convergence into independent manifestation presentation controllers (systems/ragePresentation.ts, systems/sorrowPresentation.ts, systems/convergencePresentation.ts) coordinated by characterPresentation.ts with strict ownership enforcement across animation IDs, facial expressions, mouth modes, hand gestures, tear/prayer/laughter VFX, and audio cues. Removes Rage's old arms-crossed hand-holding pose entirely and replaces it with RAGE_DOMINANT_IDLE (both hands clearly separated beside the body, broad confident shoulders, chest forward, lowered chin with intense upward gaze). Upgrades Sorrow ('The Silent Tide') into a solemn, compassionate, prayerful warrior with 7 exclusive expression profiles (SORROW_SOLEMN through SORROW_QUIET_RESOLVE), an exact analytical 2-bone arm-and-palm IK palm-to-palm prayer pose (fingers extended upward, palms touching gently at sternum, thumbs aligned toward chest, bulky gauntlet crest temporarily stowed), and a 0–9s+ solemn lobby arc. Resets incompatible arm/wrist/finger/head pose channels and facial residuals on manifestation switches while preserving Kael's continuous Rage-to-Sorrow transformation ('Hmm... HA! AHAHAHAHAHA! I SEE YOU—' / '—I see your suffering...').",
+      "summary": "Independent Rage, Sorrow, and Convergence presentation controllers, RAGE_DOMINANT_IDLE with separated hands, exact 2-bone IK palm-to-palm Sorrow prayer, and switch residual resets."
+    },
+    {
+      "title": "3D Camera & Movement Alignment",
+      "content": "Uses standard Three.js coordinates (+Y Up, +X Right, -Z Forward). An elevated three-quarter follow camera features smooth damped Warden Haven mouse-wheel zoom (0.78-1.32, UI-scroll guarded), a refined one-time skippable arrival pan over Celestial Passage and The Tree of Tomorrow, adaptive FOV-and-aspect large-character framing with hysteresis for The Shattered Seraph and Mirror Duel, secondary ability camera accents, up-to-date matrix mouse unprojection, and a centralized camera-to-character OBB OcclusionManager (systems/environmentOcclusion.ts) that smoothly fades obstructing roofs, walls, awnings, and tree canopies while restoring exact original material states and keeping collisions intact.",
+      "summary": "Elevated 3/4 camera with smooth HQ zoom, adaptive boss framing, accurate aiming, and centralized OBB visibility occlusion."
+    },
+    {
+      "title": "3D Scene & Environment Structure",
+      "content": "Lantern Crossing ('Celestial Wildlands') blends enchanted wilderness and fantasy village architecture around six memorable landmarks integrated with the 5 Expedition habitats—Blossom Arch framing Blossom Grove, Forgotten Bell moss-draped belfry with swaying bronze bell, Spirit Pond multi-lobe luminous teal pool with lotuses and reflections, Celestial Bridge with carved stone abutments, gilded lantern posts, and canal reflection shimmer, Memory Shrine carved stone alcove framing the NW discovery shrine, and Seraph Courtyard with marble balustrade arcs and celestial obelisks—connected by stone pathways, feathered woodland earth trails, wooden canal boardwalks, mossy clearings, and instanced wildland grass/wildflowers, alongside distinct physical environments for Moon Garden, Crimson Shrine, Forgotten Station, Glass Sanctuary, and Warden Haven 2.0.",
+      "summary": "Celestial Wildlands Lantern Crossing with 6 signature landmarks, earth trails, boardwalks, and 4 additional physical regions."
+    },
+    {
+      "title": "Characters & Enemies",
+      "content": "Features mature stylized anime proportions across the entire human cast—redesigned Kael ('Fractured Vanguard') plus upgraded Warden Haven & Story allied Wardens (Rei, Nova, Mira, Ash) and Civilians sharing Kael's sculpted mature head, almond eyes, verified brow orientation, layered tapered hair, tailored combat coats, curved pauldrons, sculpted boots, authentic ally identities in Story combat, and live walking/attack limb animations—alongside 14 sculpted supernatural creatures (43 cached BufferGeometry/ExtrudeGeometry assets, 13 painted CanvasTextures), distance-throttled articulated animations, curved translucent rune barriers, dedicated SVG portraits, and the 14-species Warden Archives Creature Field Guide.",
+      "summary": "Mature stylized anime parity across Kael, Rei, Nova, Mira, Ash, and Civilians plus 14 sculpted supernatural creatures."
+    },
+    {
+      "title": "Fairness Tools",
+      "content": "All enemy rings, charge corridors, and cross cleaves render above grass, stone, water, and decorative effects using dark contrast outlines, cardinal diamond ticks, corridor rails, directional arrow chevrons, and golden-white Perfect Dodge rim pulses rather than relying on red color alone. Floating damage and status feedback coalesces rapid multi-hit strikes per target and visually separates ordinary, critical, blocked, counter, armor-shatter, and healing outcomes.",
+      "summary": "Color-independent high-contrast telegraphs with directional chevrons, Perfect Dodge rim flashes, auto-aim assist, and grouped combat callouts."
+    },
+    {
+      "title": "Juice & Game Feel",
+      "content": "Unified CombatFeedbackCoordinator separates presentation from authoritative damage math and synchronizes directional impact sparks, vertex-gradient tapered weapon trail ribbons, voice-limited swing-vs-contact SFX per weapon, bounded localized impact emphasis, restrained per-execution camera impulses, animated armor barrier shatters, directional creature hit recoil, Dash Strike dodge-to-attack transitions across all six weapons, and concise transient combat callouts.",
+      "summary": "Unified impact feedback, Dash Strike transitions, vertex-gradient weapon trails, contact-only directional VFX/SFX, and animated armor shatters."
+    },
+    {
+      "title": "Social Mechanics & Audience",
+      "content": "Designed for action RPG players seeking both fast combat and emotional storytelling. Encounter Combat Score drives mission S/A/B/C ratings and bounded Expedition/Titan Raid personal-best improvements, while permanent, non-spendable Warden Score and 7 Warden Ranks (INITIATE through THE UNBROKEN) track verified lifetime achievements and sync cumulatively with the Google Playground leaderboard across monotonic 1–19 Story campaign checkpoints, with Training Dojo sessions excluded from competitive submissions.",
+      "summary": "Separate Combat Score ratings and achievement-verified Warden Score leaderboard ranking with monotonic 1–19 host checkpoint recovery and competitive anti-tamper guards."
+    },
+    {
+      "title": "Accessibility",
+      "content": "Includes a dedicated main-menu Graphics shortcut synced to AUTO/LOW/MEDIUM/HIGH presets (with clear descriptions confirming graphics never alter enemy density, difficulty, or content), separate Adaptive Target Frame Rate (Auto/30/60) and optional Max Rendering FPS Cap (Uncapped/60/30), Reduced Motion, Reduced Flashing, Camera Shake, Target Assist, Objective Direction Hints toggle, and independent Music, Sound Effects, and Ambience sliders. Enforces UI-to-world click/focus isolation, high-contrast dark surfaces, color-independent telegraph outlines and chevrons, >= 56px mobile touch buttons, written dialogue & subtitle presentation, and an intelligent Quest Navigation Guide (Resonance Trail) plus an 8-lesson interactive Dojo Combat Guide.",
+      "summary": "Main-menu Graphics shortcut, AUTO/LOW/MEDIUM/HIGH presets, Auto/30/60 Target & Max FPS controls, Objective Direction Hints, Resonance Trail Guide, and accessibility toggles."
+    },
+    {
+      "title": "Structural Integrity",
+      "content": "Unified CELESTIAL MODERN interface backed by source-and-equality-cached immutable hudStore subscriptions with InterfaceErrorBoundary isolation across all HUD & modal surfaces, React.memo Scene/Game isolation, atomic multishot-safe instanced projectile and pickup rendering (512 slots), isolated spatial indexing, scene-scoped environmental animation batching, shared module-cached geometries/materials with WebGL context-restore texture revalidation, non-blocking shader prewarming with clean cancellation, a pooled floating combat indicator layer, exact continuous 2D segment-vs-AABB obstacle-aware A* navigation with default-active terrain-following +Z Resonance Trail guidance, and a frameloop=\"never\" MasterRenderPipeline driven by clock-identity-synchronized ManualRenderClockAdapter with automatic HIGH Bloom FBO fallback and smooth MEDIUM PCF shadow switching. Project Ascendant enforces bounded tactical damage multipliers, same-execution multi-hit diminishing, boss phase gates & anti-one-shot caps, proportional weapon upgrade scaling, and Chapter 1–6 / Expedition / Titan Raid difficulty scaling.",
+      "summary": "Balanced combat math, boss phase gates & anti-one-shot protection, continuous A* Resonance Trail guidance, PCF/Bloom graphics stability, and Sentinel save/encounter integrity."
+    },
+    {
+      "title": "Weapon Arsenal & Mastery",
+      "content": "Echo Katana serves as Kael's iconic default weapon (with Fracture Gauntlets as the first affordable unlockable alternative at 80 Echo Shards alongside Twin Phantom Blades, Resonance Scythe, Spirit Bow, and Gravity Hammer). Sharing identical base power, speed, range, charge timing, level, and Mastery Rank 1–5 evolution under a single progression record, Echo Katana physically transforms across manifestations: Crimson Wrath (Rage obsidian greatsword with crimson fractures and antique-gold crossguard), Silent Mercy (Sorrow curved silver & midnight-blue katana with cyan engravings, celestial circular tsuba, and matching hip sheath safely worn during prayer), and Harmony — The Unbroken Soul (Convergence dual-veined blade with an antique-gold core).",
+      "summary": "Echo Katana (Crimson Wrath / Silent Mercy / Harmony) as default signature blade plus 5 unlockable weapons with shared stats and mastery evolution."
+    },
+    {
+      "title": "Advanced Combat Presentation & Titan Techniques",
+      "content": "Echo Chain spawns a non-recursive sculpted translucent Soul Echo apparition with articulated arms that visibly lunge and strike in sync with every Rage follow-up or hold an upright azure ward pose matching the 3.8m Sorrow ward radius. Perfect Dodge enforces strict threat-window validation with restrained time-emphasis, directional afterimages (respecting reduced flashing), distinct audio, on-character golden counter glint, and single-consume Counter amplification across melee, Sorrow, and Spirit Bow attacks. Protected creatures, frontal shield blocks (sparks + ring + flank/heavy prompt), armor shatter bursts, Perfect Dodge rim flashes, and golden vulnerability opening rings make combat openings readable without duplicate armor systems.",
+      "summary": "Synchronized articulated Echo Chain follow-ups, single-consume Perfect Dodge counters across melee & ranged weapons, and clear armor/shield/vulnerability battlefield cues."
+    },
+    {
+      "title": "Unified Economy & Progression",
+      "content": "Uses Echo Shards as the sole universal spendable currency across the entire game—unlocking weapons, upgrading weapons, unlocking Warden and Titan Techniques, purchasing outfits, and restoring Warden Haven—with clear single-currency labels and zero multi-currency abbreviations. Collectibles and progression milestones (Memory Fragments, Echo Imprints, Weapon Mastery, Gratitude Journal memories, Story completion, Warden Level, and defeating The Shattered Seraph) remain distinct from currency and gate select elite gear and Titan Techniques. Existing player saves automatically run a one-time migration converting legacy Fracture Cores (45 Echo Shards each) and Abyssal Essence (120 Echo Shards each) into Echo Shards without resetting or duplicating rewards, with validated automatic LocalStorage persistence and native Playground checkpoint/leaderboard sync.",
+      "summary": "Single universal spendable currency (Echo Shards), distinct collectibles and milestone unlocks, validated automatic LocalStorage saving, and native Playground leaderboard/checkpoint integration."
+    },
+    {
+      "title": "Story Campaign & Chronicle",
+      "content": "Shared data-driven 6-chapter Story Campaign (data/storyCampaign.ts) with all six chapters fully playable across distinct regions, active 3D allied Wardens (Rei, Nova, Mira, Ash), restorable checkpoints, interactive Memory Beacons & Prismatic Gateways, Chapter 4's Inverted Fracture & Adaptive Reflection duel, Chapter 6's Architect confrontation & playable Warden Haven epilogue, 5 new illustrated Gratitude Journal entries, duplicate-reward-guarded first-clear vs. replay Echo Shard rewards, automatic next-chapter unlocking, and the illustrated 6-card Story Chronicle.",
+      "summary": "Complete playable 6-chapter Story Campaign with allied Wardens, checkpoints, Adaptive Reflection, Architect finale, and playable Warden Haven epilogue."
+    },
+    {
+      "title": "Cinematic Storytelling & Presentation (Project Cinematica)",
+      "content": "Fractured integrates an in-engine anime cinematic director across all 6 story chapters, Titan Raid, Mirror Duel, and Warden Archives Theater. Key scenes (including The Crack in the Mask, Two Voices One Core, Unyielding Wrath of Sorrow, Convergence Harmony, Echo of a Fallen Friend, Shattered Seraph / Adaptive Reflection / Architect reveals, and Guardian Armor Break) drive multi-beat facial rigs, manifestation-isolated body and weapon choreography, coordinated SoulEcho staging, clamped non-clipping dynamic camera FOV/focus, selective letterboxing, sleek anime subtitles with expressive silent pauses, and atmospheric Web Audio motifs with instant skip and clean gameplay restoration.",
+      "summary": "In-engine anime cinematic director with 9 Archive Theater scenes, Guardian reveals, battle turning points, and anime subtitle framing."
+    },
+    {
+      "title": "Brand Identity & Main Menu Presentation",
+      "content": "Features the redesigned Fractured Soul emblem uniting a sharp Rage crimson fragment (#ED535F/#FF8186), mirrored Sorrow cyan fragment (#62CADF/#A2E4EC), and antique-gold Convergence diamond core (#F0C574/#FFE7B0) inside one fractured diamond silhouette. Stacked above a high-contrast ivory Cinzel wordmark with subtle hairline fracture detailing, a crimson/gold/cyan split divider, and a randomized, non-repeating 10-second rotation of five italicized philosophical taglines with 400ms crossfade transitions and reduced-motion support, while reusing the standalone emblem across loading, pause, story, mission results, and application icons.",
+      "summary": "Symmetrical Fractured Soul diamond emblem, serif wordmark, crimson/gold/cyan divider, and rotating 5-quote philosophical tagline."
+    }
+  ]
+}
