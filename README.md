@@ -2,6 +2,8 @@
 
 A 3D anime action RPG built with React Three Fiber.
 
+![FRACTURED main menu](docs/screenshots/main-menu.jpg)
+
 Kael has a dual personality. **Rage** is reckless, loud and protective. **Sorrow** is quiet, gentle and full of grief. Switch between them mid-combo, and when they finally agree, Kael becomes **Harmony**.
 
 ## Features
@@ -11,6 +13,16 @@ Kael has a dual personality. **Rage** is reckless, loud and protective. **Sorrow
 - **Titan Raid:** a 3-phase boss fight against the Shattered Seraph on Normal, Hard or Nightmare.
 - **Warden Haven:** a creature-free home village to explore and restore.
 - **Gear:** the Echo Katana and other weapons, Memory Fragments, Echo Imprints and techniques.
+
+## Screenshots
+
+| Rage | Sorrow | Harmony |
+|---|---|---|
+| ![Kael's Rage personality laughing in the Chapter 1 cinematic](docs/screenshots/rage-cinematic.jpg) | ![Kael's Sorrow personality in prayer](docs/screenshots/sorrow-cinematic.jpg) | ![Kael as Harmony](docs/screenshots/harmony.jpg) |
+
+| Combat | Titan Raid | Expedition | Warden Haven |
+|---|---|---|---|
+| ![Rage ability effects in combat](docs/screenshots/combat.jpg) | ![The Shattered Seraph boss](docs/screenshots/titan-raid-seraph.jpg) | ![Fighting Echoes in Lantern Crossing](docs/screenshots/expedition-lantern-crossing.jpg) | ![Aerial view of the Warden Haven plaza](docs/screenshots/warden-haven.jpg) |
 
 ## Controls
 
